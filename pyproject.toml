@@ -1,0 +1,31 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "W", "F", "I", "B", "C4", "UP"]
+ignore = ["E501", "B008", "UP007"]
+exclude = ["notebooks/", ".venv/", "venv/"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_glob = ["venv/*", ".venv/*", "notebooks/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = [
+    "slow: marks tests as slow",
+    "integration: integration tests",
+]
+
+[tool.coverage.run]
+source = ["backend", "ml", "streaming"]
+omit = ["*/tests/*", "*/__init__.py", "*/notebooks/*"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

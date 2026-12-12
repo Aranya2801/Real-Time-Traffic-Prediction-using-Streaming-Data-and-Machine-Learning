@@ -1,31 +1,20 @@
-[tool.ruff]
-line-length = 100
-target-version = "py311"
-select = ["E", "W", "F", "I", "B", "C4", "UP"]
-ignore = ["E501", "B008", "UP007"]
-exclude = ["notebooks/", ".venv/", "venv/"]
+[project]
+name = "trafficstream"
+version = "0.3.0"
+description = "Short-term traffic flow forecasting on a replayed PeMS sensor stream"
+authors = [{ name = "Aranya Ghosh", email = "aranyaghoshriku2801@gmail.com" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
 
-[tool.black]
-line-length = 100
-target-version = ["py311"]
-
-[tool.isort]
-profile = "black"
-line_length = 100
-skip_glob = ["venv/*", ".venv/*", "notebooks/*"]
+[tool.setuptools.packages.find]
+include = ["trafficstream*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_*.py"]
-markers = [
-    "slow: marks tests as slow",
-    "integration: integration tests",
-]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
 
-[tool.coverage.run]
-source = ["backend", "ml", "streaming"]
-omit = ["*/tests/*", "*/__init__.py", "*/notebooks/*"]
-
-[tool.coverage.report]
-fail_under = 85
-show_missing = true
+[tool.ruff]
+line-length = 110
+target-version = "py310"

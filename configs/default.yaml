@@ -1,0 +1,27 @@
+# settings used for the numbers in results/
+datasets: [PEMS08, PEMS04]
+horizons: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]   # 5 ... 60 minutes
+report_horizons: [3, 6, 12]      # columns in the README table
+split: {train: 0.6, val: 0.2}    # chronological, same as ASTGCN/STSGCN papers
+
+gbm:
+  max_train_rows: 600000         # origins are subsampled to stay under this
+  max_val_rows: 200000
+  params: {objective: l1, learning_rate: 0.1, num_leaves: 63}
+
+gru:
+  hidden: 64
+  epochs: 12
+  batch: 2048
+  lr: 0.002
+
+stream:
+  dataset: PEMS08
+  horizons: [3, 12]
+  ewm_alpha: 0.05                # residual correction speed
+  refit_window_days: 7
+  refit_rounds: 40
+  # detector input is (network MAE) / (expected MAE at that time of day)
+  # threshold is set per horizon to margin x (max statistic on validation)
+  drift: {delta: 0.05, margin: 1.2, burn_in: 288, min_gap_steps: 288}
+  drift_calib: {delta: 0.05, threshold: 1.0e+9, burn_in: 288}   # never fires; used to measure the statistic

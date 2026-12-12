@@ -1,63 +1,18 @@
-# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
-build/
-dist/
-
-# Environment
 .env
-*.env.local
 
-# Data
-data/raw/*
-data/processed/*
-data/external/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/external/.gitkeep
-
-# Models
-models/trained/*
-models/registry/*
-!models/trained/.gitkeep
-!models/registry/.gitkeep
-*.joblib
+/data/raw/
+/models/
 *.pt
-*.h5
-*.pkl
 
-# MLflow / DVC / Spark
-mlruns/
-mlartifacts/
-data/spark_checkpoints/
-.dvc/cache
-
-# Logs
-logs/
-*.log
-
-# Jupyter
+.pytest_cache/
+.coverage
+htmlcov/
 .ipynb_checkpoints/
-
-# Reports
-reports/figures/*.png
-reports/*.html
-
-# IDE / OS
 .vscode/
 .idea/
 .DS_Store
-Thumbs.db
-
-# Tests
-.coverage
-htmlcov/
-.pytest_cache/
-coverage.xml
-
-# Airflow
-airflow/logs/
-airflow/airflow.db

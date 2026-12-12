@@ -1,0 +1,25 @@
+# Optional: run the API against a real Kafka broker instead of the in-memory one.
+# Train first (make data offline) so models/ exists, then: docker compose up --build
+services:
+  kafka:
+    image: bitnami/kafka:3.7
+    environment:
+      KAFKA_CFG_NODE_ID: 0
+      KAFKA_CFG_PROCESS_ROLES: controller,broker
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 0@kafka:9093
+      KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+    ports: ["9092:9092"]
+
+  api:
+    build: .
+    depends_on: [kafka]
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      SPEEDUP: "60"
+      MODE: bias
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    ports: ["8000:8000"]

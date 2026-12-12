@@ -1,0 +1,11 @@
+variant,horizon,n_features,MAE,RMSE,MAPE
+full,3,34,13.511,22.173,8.736
+no_speed_occ (flow only),3,26,13.609,22.283,8.775
+no_graph,3,28,13.679,22.348,8.826
+no_profile,3,31,13.712,22.872,8.732
+no_profile_no_calendar,3,27,15.384,25.048,9.687
+full,12,34,15.937,26.434,10.316
+no_speed_occ (flow only),12,26,16.059,26.579,10.35
+no_graph,12,28,16.194,26.705,10.436
+no_profile,12,31,17.393,29.345,11.155
+no_profile_no_calendar,12,27,22.642,36.49,14.584
